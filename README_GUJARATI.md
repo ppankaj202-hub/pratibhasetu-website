@@ -1,16 +1,33 @@
-# PratibhaSetu Pro Website — Gujarati Setup
+# PratibhaSetu Production Website — Gujarati Deployment
 
-1. ZIP extract કરો.
+## ZIP માં શું છે?
+- `index.html` — Home page
+- `about.html` — About PratibhaSetu
+- `privacy-policy.html` — Privacy Policy (આપેલા Android source ZIP માં દેખાતા Firebase ઉપયોગના આધારે તૈયાર કરેલી)
+- `terms.html` — Terms & Conditions
+- `contact.html` — Support
+- `account-deletion.html` — Account deletion request
+- `assets/` — Original logo, banner અને CSS
+
+## GitHub પર અપડેટ કરવાની રીત
+1. આ ZIP Extract કરો.
 2. GitHub માં `pratibhasetu-website` repository ખોલો.
-3. ZIP માંથી બધી files અને `assets` folder repository ના root માં upload કરો. `index.html` સીધી root માં હોવી જોઈએ.
-4. **Settings → Pages** ખોલો.
-5. **Deploy from a branch** પસંદ કરો, branch `main` અને folder `/(root)` રાખો.
-6. **Actions** માં Pages deployment પર લીલું ✓ આવે ત્યાં સુધી રાહ જુઓ.
+3. ZIP માંથી બધી files અને `assets` folder repository ના root માં upload કરો. `index.html` root માં જ હોવી જોઈએ.
+4. જૂની સમાન નામની files replace કરો અને Commit changes કરો.
+5. Repository → Actions માં Pages deployment સફળ થાય ત્યાં સુધી રાહ જુઓ.
+6. Browser માં `Ctrl + F5` દબાવી site reload કરો.
 
-તમારું username `ppankaj202-hub` હોય તો:
-- Website: https://ppankaj202-hub.github.io/pratibhasetu-website/
-- Privacy: https://ppankaj202-hub.github.io/pratibhasetu-website/privacy-policy.html
+## Public URLs
+- Home: https://ppankaj202-hub.github.io/pratibhasetu-website/
+- Privacy Policy: https://ppankaj202-hub.github.io/pratibhasetu-website/privacy-policy.html
 - Support: https://ppankaj202-hub.github.io/pratibhasetu-website/contact.html
 - Account deletion: https://ppankaj202-hub.github.io/pratibhasetu-website/account-deletion.html
+- Terms: https://ppankaj202-hub.github.io/pratibhasetu-website/terms.html
 
-Google Play પહેલાં Privacy Policy ને એપના વાસ્તવિક Firebase/SDK/data collection પ્રમાણે ચકાસો. Account deletion email પર આવતી વિનંતીઓનો ખરેખર નિકાલ કરવો જરૂરી છે.
+## Google Play production checklist — જરૂરી
+1. Privacy Policy માં લખેલી દરેક વાત actual Firebase project, deployed Rules, SDK અને data handling સાથે મેળ ખાતી હોવી જોઈએ.
+2. Account deletion email inbox સતત monitor કરો. વિનંતી મળ્યા પછી Authentication user તથા સંબંધિત Firestore personal data ની વાસ્તવિક deletion પ્રક્રિયા બનાવો અને ચલાવો. માત્ર email link પૂરતી નથી.
+3. Google Play Console ના Data safety form માં app ની actual data collection/sharing/retention મુજબ જ જવાબ આપો.
+4. જો app માં self-service account deletion ઉમેરશો તો આ page પર તે રીત પણ અપડેટ કરો.
+5. Website static છે; contact અને deletion buttons mail app ખોલે છે. કોઈ server-side request form નથી.
+6. આ ZIP માં app source code બદલાયેલો નથી. Website copy/branding files જ છે.
