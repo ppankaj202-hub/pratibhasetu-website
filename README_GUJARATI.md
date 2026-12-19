@@ -7,6 +7,7 @@
 - `terms.html` — Terms & Conditions
 - `contact.html` — Support
 - `account-deletion.html` — Account deletion request
+- `guardian-consent.html` — વાલી/કાનૂની સંરક્ષકની ઈમેલ લિંક દ્વારા સ્પષ્ટ સંમતિ
 - `assets/` — Original logo, banner અને CSS
 
 ## GitHub પર અપડેટ કરવાની રીત
@@ -22,6 +23,7 @@
 - Privacy Policy: https://ppankaj202-hub.github.io/pratibhasetu-website/privacy-policy.html
 - Support: https://ppankaj202-hub.github.io/pratibhasetu-website/contact.html
 - Account deletion: https://ppankaj202-hub.github.io/pratibhasetu-website/account-deletion.html
+- Guardian consent: https://ppankaj202-hub.github.io/pratibhasetu-website/guardian-consent.html
 - Terms: https://ppankaj202-hub.github.io/pratibhasetu-website/terms.html
 
 ## Google Play production checklist — જરૂરી
@@ -29,5 +31,6 @@
 2. Account deletion email inbox સતત monitor કરો. વિનંતી મળ્યા પછી Authentication user તથા સંબંધિત Firestore personal data ની વાસ્તવિક deletion પ્રક્રિયા બનાવો અને ચલાવો. માત્ર email link પૂરતી નથી.
 3. Google Play Console ના Data safety form માં app ની actual data collection/sharing/retention મુજબ જ જવાબ આપો.
 4. જો app માં self-service account deletion ઉમેરશો તો આ page પર તે રીત પણ અપડેટ કરો.
-5. Website static છે; contact અને deletion buttons mail app ખોલે છે. કોઈ server-side request form નથી.
-6. આ ZIP માં app source code બદલાયેલો નથી. Website copy/branding files જ છે.
+5. Guardian consent માટે Android appની `requestGuardianConsent` callable function અને `acceptGuardianConsent` HTTPS function deploy હોવી જરૂરી છે. Website page માત્ર explicit checkbox + button પછી consent endpointને POST કરે છે.
+6. Website static છે; consent verification માટે Firebase Cloud Function જરૂરી છે.
+7. આ પેચમાં Android, Cloud Functions, Firestore Rules અને website બદલાય છે. પહેલાં Demo Firebase projectમાં test કરો; Productionમાં deploy કરતાં પહેલાં endpoint/project configuration અને કાનૂની consent wording ચકાસો.

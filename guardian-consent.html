@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#092b70"><title>વાલી સંમતિ | PratibhaSetu</title>
+<link rel="icon" type="image/png" href="assets/pratibhasetu-logo.png"><link rel="stylesheet" href="assets/style.css">
+<style>.consent-card{max-width:760px;margin:36px auto;padding:28px;background:#fff;border:1px solid #e3e8f2;border-radius:18px;box-shadow:0 12px 34px #10234a12}.consent-card h1{color:#092b70}.consent-card label{display:flex;gap:12px;align-items:flex-start;margin:22px 0}.consent-card input[type=checkbox]{width:20px;height:20px;flex:none;margin-top:3px}.consent-card button{border:0;border-radius:10px;padding:13px 20px;background:#092b70;color:#fff;font-weight:700;cursor:pointer}.consent-card button:disabled{opacity:.55;cursor:not-allowed}#result{margin-top:18px;font-weight:600}</style>
+</head><body>
+<header class="site-header"><div class="container nav"><a class="brand" href="index.html"><img src="assets/pratibhasetu-logo.png" alt="PratibhaSetu"><span>PratibhaSetu<small>પ્રતિભાસેતુ</small></span></a><nav class="nav-links"><a href="privacy-policy.html">Privacy Policy</a><a href="contact.html">Support</a></nav></div></header>
+<main class="container"><section class="consent-card">
+<span class="eyebrow">PARENT / GUARDIAN VERIFICATION</span><h1>વાલી / કાનૂની સંરક્ષકની સંમતિ</h1>
+<p>આ પેજ PratibhaSetu વિદ્યાર્થી નોંધણી માટે મોકલાયેલી એક વખતની ઈમેલ લિંક દ્વારા ખોલવામાં આવ્યું છે.</p>
+<p>આગળ વધતા પહેલાં ખાતરી કરો કે તમે સંબંધિત વિદ્યાર્થીના માતા-પિતા અથવા કાનૂની સંરક્ષક છો અને વિદ્યાર્થીની નોંધણી માટે સંમતિ આપવા અધિકૃત છો.</p>
+<p><b>સંમતિનો અર્થ:</b> હું સમજું છું કે PratibhaSetu વિદ્યાર્થીનું નામ, જન્મ તારીખ, ઈમેલ, સમાજ/નોંધણી સંબંધિત વિગતો અને એપમાં દાખલ થતી શૈક્ષણિક માહિતીનો ઉપયોગ વિદ્યાર્થી નોંધણી, સમાજ દ્વારા ચકાસણી અને સન્માન સંબંધિત હેતુઓ માટે કરી શકે છે. હું આ હેતુઓ માટે વિદ્યાર્થીની નોંધણી અને ઉપરોક્ત માહિતીની પ્રક્રિયા માટે સંમતિ આપું છું. માહિતી અથવા સંમતિ અંગે પ્રશ્ન માટે PratibhaSetu Supportનો સંપર્ક કરી શકું છું.</p>
+<p>આ ઈમેલ લિંક ખોલવી માત્ર ઈમેલની ઍક્સેસ ચકાસે છે. સંમતિ ત્યારે જ નોંધાશે જ્યારે તમે નીચેનું checkbox પસંદ કરીને બટન દબાવશો.</p>
+<label><input id="agree" type="checkbox"><span>હું ઉપરની માહિતી વાંચી અને સમજી છે. હું વિદ્યાર્થીના માતા-પિતા / કાનૂની સંરક્ષક તરીકે સ્વૈચ્છિક રીતે સંમતિ આપું છું.</span></label>
+<button id="accept" type="button" disabled>સંમતિ આપો</button><p id="result" role="status" aria-live="polite"></p>
+<p class="muted">જો તમે વાલી/કાનૂની સંરક્ષક નથી અથવા સંમતિ આપતા નથી, તો આ પેજ બંધ કરો. કોઈ કાર્યવાહી થશે નહીં.</p>
+</section></main>
+<script>
+const token = new URLSearchParams(location.search).get('token');
+const agree = document.getElementById('agree');
+const button = document.getElementById('accept');
+const result = document.getElementById('result');
+const project = new URLSearchParams(location.search).get('project') || 'pratibhasetu-review-demo';
+const allowedProjects = ['pratibhasetu-review-demo', 'pratibhasetu-cd29f'];
+const endpoint = allowedProjects.includes(project)
+  ? `https://asia-south1-${project}.cloudfunctions.net/acceptGuardianConsent` : null;
+button.disabled = !token || !endpoint;
+if (!endpoint) result.textContent = 'આ લિંકનો project માન્ય નથી. નવી લિંક માટે સંપર્ક કરો.';
+if (!token) result.textContent = 'આ લિંકમાં જરૂરી token નથી. નવી લિંક માટે વિદ્યાર્થી અથવા સમાજનો સંપર્ક કરો.';
+agree.addEventListener('change', () => button.disabled = !token || !agree.checked);
+button.addEventListener('click', async () => {
+  if (!token || !endpoint || !agree.checked) return;
+  button.disabled = true; result.textContent = 'સંમતિ નોંધાઈ રહી છે…';
+  try {
+    const response = await fetch(endpoint, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({token})});
+    const data = await response.json(); result.textContent = data.message || 'વિનંતી પૂર્ણ થઈ શકી નથી.';
+  } catch (_) { result.textContent = 'નેટવર્ક સમસ્યા છે. થોડા સમય પછી ફરી પ્રયાસ કરો.'; button.disabled = false; }
+});
+</script></body></html>
